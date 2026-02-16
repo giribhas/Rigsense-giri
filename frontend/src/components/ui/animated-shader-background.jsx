@@ -90,24 +90,19 @@ const AnoAI = () => {
     const mesh = new Mesh(geometry, material);
     scene.add(mesh);
 
-    let frameId;
-    const animate = () => {
-      material.uniforms.iTime.value += 0.025;
-      renderer.render(scene, camera);
-      frameId = requestAnimationFrame(animate);
-    };
-    animate();
+    // Initial render
+    renderer.render(scene, camera);
 
     const handleResize = () => {
       const width = window.innerWidth;
       const height = window.innerHeight;
       renderer.setSize(width, height);
       material.uniforms.iResolution.value.set(width, height);
+      renderer.render(scene, camera); // Render on resize
     };
     window.addEventListener('resize', handleResize);
 
     return () => {
-      cancelAnimationFrame(frameId);
       window.removeEventListener('resize', handleResize);
       if (container && renderer.domElement) {
         container.removeChild(renderer.domElement);

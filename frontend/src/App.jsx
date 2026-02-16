@@ -1,13 +1,17 @@
+import { Suspense, lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
-import Landing from './pages/Landing'
-import Builder from './pages/Builder'
+
+const Landing = lazy(() => import('./pages/Landing'))
+const Builder = lazy(() => import('./pages/Builder'))
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Landing />} />
-      <Route path="/build" element={<Builder />} />
-    </Routes>
+    <Suspense fallback={<div className="min-h-screen bg-black text-white flex items-center justify-center">Loading...</div>}>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/build" element={<Builder />} />
+      </Routes>
+    </Suspense>
   )
 }
 
